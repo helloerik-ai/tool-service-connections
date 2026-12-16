@@ -1,6 +1,6 @@
 {
   "environment": "local",
-  "serviceId": "tool-service-name",
+  "serviceId": "connection-tools",
   "erikApiUrl": "http://127.0.0.1:3001",
   "serviceOrigin": "http://127.0.0.1:3002",
   "targetIdentifier": "local",

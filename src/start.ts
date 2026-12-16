@@ -1,6 +1,14 @@
 import { createToolServiceApp } from './app.js';
 import { readConfig } from './config.js';
-import { exampleTextStats } from './example.js';
+import {
+    createOrganizationConnection,
+    describeConnection,
+    disconnectConnection,
+    listConnections,
+    listConnectors,
+    reconnectConnection,
+    retryConnectionSetup,
+} from './connections.js';
 import { manifest } from './manifest.js';
 import { readBuildCommit } from './provenance.js';
 import { nextRegistrationDelay, registrationOptions, ToolServiceRegistration } from './registration.js';
@@ -13,7 +21,15 @@ const server = createToolServiceApp({
     buildCommit,
     manifest,
     registration: registration.current,
-    tools: { example_text_stats: exampleTextStats },
+    tools: {
+        list_connectors: listConnectors,
+        list_connections: listConnections,
+        describe_connection: describeConnection,
+        create_organization_connection: createOrganizationConnection,
+        retry_connection_setup: retryConnectionSetup,
+        disconnect_connection: disconnectConnection,
+        reconnect_connection: reconnectConnection,
+    },
 });
 
 async function register(): Promise<void> {

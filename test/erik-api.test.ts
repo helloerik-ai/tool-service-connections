@@ -5,8 +5,8 @@ import { DelegatedErikApiClient, DelegatedErikApiError } from '../src/erik-api.j
 
 function invocation(api: ToolServiceInvocation['api']): ToolServiceInvocation {
     return {
-        serviceId: 'tool-service-name',
-        toolName: 'example_text_stats',
+        serviceId: 'connection-tools',
+        toolName: 'list_connectors',
         invocationId: 'invocation-1',
         credential: 'a'.repeat(32),
         deadline: new Date(Date.now() + 30_000),

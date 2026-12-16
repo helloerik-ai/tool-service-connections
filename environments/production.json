@@ -1,10 +1,10 @@
 {
   "environment": "production",
-  "serviceId": "tool-service-name",
+  "serviceId": "connection-tools",
   "erikApiUrl": "https://api.helloerik.ai",
-  "serviceOrigin": "https://tool-service-name.helloerik.ai",
-  "targetIdentifier": "tool-service-name",
-  "podName": "velumi-managed-tool-service-name",
+  "serviceOrigin": "https://connection-tools.helloerik.ai",
+  "targetIdentifier": "connection-tools",
+  "podName": "velumi-managed-connection-tools",
   "deployHost": "velumi-github-source-only",
   "remoteRoot": "/velumi-managed",
   "requiredSettings": [

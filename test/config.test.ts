@@ -9,7 +9,7 @@ test('runtime configuration fixes each environment to its Erik API and service o
     const base = {
         ERIK_ENVIRONMENT: 'dev',
         ERIK_API_URL: 'https://api-dev.helloerik.ai',
-        PUBLIC_URL: 'https://tool-service-name-dev.helloerik.ai',
+        PUBLIC_URL: 'https://connection-tools-dev.helloerik.ai',
         ERIK_TOOL_SERVICE_REGISTRATION_SECRET: 'not-a-real-secret',
     };
     assert.equal(readConfig(base).apiUrl, base.ERIK_API_URL);
@@ -17,16 +17,16 @@ test('runtime configuration fixes each environment to its Erik API and service o
     assert.throws(() => readConfig({ ...base, PUBLIC_URL: 'https://other-dev.helloerik.ai' }), /does not match/);
 });
 
-test('descriptors use tool-service identity and block unprovisioned Dev', async () => {
-    const dev = await readEnvironment('environments/dev.json');
-    assert.equal(dev.serviceId, 'tool-service-name');
+test('descriptors use connection-tools identity and keep only unprovisioned environments blocked', async () => {
+    const dev = await readEnvironment('environments/dev.json', true);
+    assert.equal(dev.serviceId, 'connection-tools');
     assert.equal(dev.erikApiUrl, 'https://api-dev.helloerik.ai');
-    assert.match(dev.deploymentBlockedReason ?? '', /Provision/);
-    await assert.rejects(readEnvironment('environments/dev.json', true), /Provision/);
+    assert.equal(dev.deployHost, 'runner@34.51.246.205');
+    assert.equal(dev.expectedManifestRevision, 1);
     const production = await readEnvironment('environments/production.json');
-    assert.equal(production.serviceId, 'tool-service-name');
+    assert.equal(production.serviceId, 'connection-tools');
     assert.equal(production.erikApiUrl, 'https://api.helloerik.ai');
-    assert.equal(production.serviceOrigin, 'https://tool-service-name.helloerik.ai');
+    assert.equal(production.serviceOrigin, 'https://connection-tools.helloerik.ai');
     assert.match(production.deploymentBlockedReason ?? '', /manifest revision/);
 });
 

@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: pod-tool-service-name-dev
+  name: pod-connection-tools-dev
 spec:
   containers:
     - name: node
@@ -33,9 +33,9 @@ spec:
   volumes:
     - name: app-src
       hostPath:
-        path: /var/lib/pods/tool-service-name-dev/src
+        path: /var/lib/pods/connection-tools-dev/src
         type: DirectoryOrCreate
     - name: configuration
       hostPath:
-        path: /var/lib/pods/tool-service-name-dev/config
+        path: /var/lib/pods/connection-tools-dev/config
         type: DirectoryOrCreate
