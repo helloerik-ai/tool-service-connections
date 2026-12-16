@@ -1,0 +1,18 @@
+{
+  "environment": "production",
+  "serviceId": "tool-service-name",
+  "erikApiUrl": "https://api.helloerik.ai",
+  "serviceOrigin": "https://tool-service-name.helloerik.ai",
+  "targetIdentifier": "tool-service-name",
+  "podName": "velumi-managed-tool-service-name",
+  "deployHost": "velumi-github-source-only",
+  "remoteRoot": "/velumi-managed",
+  "requiredSettings": [
+    "ERIK_ENVIRONMENT",
+    "ERIK_API_URL",
+    "PUBLIC_URL",
+    "HOST",
+    "ERIK_TOOL_SERVICE_REGISTRATION_SECRET"
+  ],
+  "deploymentBlockedReason": "Provision the Production service and record the operator-confirmed manifest revision before deployment"
+}

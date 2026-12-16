@@ -1,0 +1,35 @@
+{
+  "name": "@helloerik-ai/tool-service-name",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "clean": "tool-service-deployment clean",
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "validate:manifest": "tool-service-deployment validate-manifest",
+    "validate:environment": "tool-service-deployment validate-environment",
+    "validate:environments": "tool-service-deployment validate-environments",
+    "build": "pnpm clean && tsc && tool-service-deployment write-build-provenance && tool-service-deployment write-build-manifest",
+    "verify": "pnpm check && pnpm test && pnpm validate:environments && pnpm build && pnpm validate:manifest",
+    "artifact": "tool-service-deployment artifact",
+    "secret-scan": "tool-service-deployment secret-scan",
+    "start": "node --env-file-if-exists=.env dist/src/start.js",
+    "dev": "tsx --env-file-if-exists=.env --watch src/start.ts",
+    "deploy:dev": "tool-service-deployment deploy environments/dev.json",
+    "rollback:dev": "tool-service-deployment rollback environments/dev.json"
+  },
+  "dependencies": {
+    "@helloerik-ai/tool-service-runtime": "git+https://github.com/helloerik-ai/tool-service-runtime.git#519efb0057bdc03b9ea5358482cf86f208c4fbbc"
+  },
+  "devDependencies": {
+    "@helloerik-ai/tool-service-deployment": "git+https://github.com/helloerik-ai/tool-service-deployment.git#cc59deb1fa74f4a44ce541b68f97ae3de4aee2f5",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

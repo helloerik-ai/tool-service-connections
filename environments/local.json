@@ -1,0 +1,16 @@
+{
+  "environment": "local",
+  "serviceId": "tool-service-name",
+  "erikApiUrl": "http://127.0.0.1:3001",
+  "serviceOrigin": "http://127.0.0.1:3002",
+  "targetIdentifier": "local",
+  "podName": "local",
+  "deployHost": "local",
+  "remoteRoot": "local",
+  "requiredSettings": [
+    "ERIK_ENVIRONMENT",
+    "ERIK_API_URL",
+    "PUBLIC_URL",
+    "ERIK_TOOL_SERVICE_REGISTRATION_SECRET"
+  ]
+}

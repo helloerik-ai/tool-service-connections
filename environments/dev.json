@@ -1,0 +1,18 @@
+{
+  "environment": "dev",
+  "serviceId": "tool-service-name",
+  "erikApiUrl": "https://api-dev.helloerik.ai",
+  "serviceOrigin": "https://tool-service-name-dev.helloerik.ai",
+  "targetIdentifier": "tool-service-name-dev",
+  "podName": "pod-tool-service-name-dev-node",
+  "deployHost": "runner@CHANGE_ME",
+  "remoteRoot": "/var/lib/pods/tool-service-name-dev/src",
+  "requiredSettings": [
+    "ERIK_ENVIRONMENT",
+    "ERIK_API_URL",
+    "PUBLIC_URL",
+    "HOST",
+    "ERIK_TOOL_SERVICE_REGISTRATION_SECRET"
+  ],
+  "deploymentBlockedReason": "Provision the isolated Dev tool-service pod, route, DNS, target marker, private settings, and operator-confirmed manifest revision before deployment"
+}
