@@ -17,17 +17,18 @@ test('runtime configuration fixes each environment to its Erik API and service o
     assert.throws(() => readConfig({ ...base, PUBLIC_URL: 'https://other-dev.helloerik.ai' }), /does not match/);
 });
 
-test('descriptors use connection-tools identity and keep only unprovisioned environments blocked', async () => {
+test('descriptors use connection-tools identity and operator-confirmed manifest revisions', async () => {
     const dev = await readEnvironment('environments/dev.json', true);
     assert.equal(dev.serviceId, 'connection-tools');
     assert.equal(dev.erikApiUrl, 'https://api-dev.helloerik.ai');
     assert.equal(dev.deployHost, 'runner@34.51.246.205');
     assert.equal(dev.expectedManifestRevision, 1);
-    const production = await readEnvironment('environments/production.json');
+    const production = await readEnvironment('environments/production.json', true);
     assert.equal(production.serviceId, 'connection-tools');
     assert.equal(production.erikApiUrl, 'https://api.helloerik.ai');
     assert.equal(production.serviceOrigin, 'https://connection-tools.helloerik.ai');
-    assert.match(production.deploymentBlockedReason ?? '', /manifest revision/);
+    assert.equal(production.expectedManifestRevision, 1);
+    assert.equal(production.deploymentBlockedReason, undefined);
 });
 
 test('pod descriptor matches Dev and uses private tool-service configuration', async () => {

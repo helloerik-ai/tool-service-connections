@@ -7,12 +7,12 @@
   "podName": "velumi-managed-connection-tools",
   "deployHost": "velumi-github-source-only",
   "remoteRoot": "/velumi-managed",
+  "expectedManifestRevision": 1,
   "requiredSettings": [
     "ERIK_ENVIRONMENT",
     "ERIK_API_URL",
     "PUBLIC_URL",
     "HOST",
     "ERIK_TOOL_SERVICE_REGISTRATION_SECRET"
-  ],
-  "deploymentBlockedReason": "Provision the Production service and record the operator-confirmed manifest revision before deployment"
+  ]
 }
